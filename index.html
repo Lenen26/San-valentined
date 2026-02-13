@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+        overflow: hidden;
+    }
+
+    .carta {
+        background: white;
+        width: 90%;
+        max-width: 400px;
+        margin: 100px auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    h1 {
+        color: #e91e63;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    .si {
+        background-color: #e91e63;
+        color: white;
+    }
+
+    .no {
+        background-color: #555;
+        color: white;
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="carta" id="carta">
+    <h1>💌 Carta Especial 💌</h1>
+    <p>¿Quieres ser mi San Valentín este 14 de febrero?</p>
+    <button class="si" id="btnSi" onclick="aceptar()">Sí 💖</button>
+    <button class="no" id="btnNo">No 😢</button>
+</div>
+
+<script>
+let size = 1;
+const btnNo = document.getElementById("btnNo");
+const btnSi = document.getElementById("btnSi");
+const carta = document.getElementById("carta");
+
+btnNo.addEventListener("mouseover", function() {
+
+    // Mover botón NO
+    const cartaRect = carta.getBoundingClientRect();
+    const maxX = cartaRect.width - btnNo.offsetWidth;
+    const maxY = cartaRect.height - btnNo.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    btnNo.style.left = randomX + "px";
+    btnNo.style.top = randomY + "px";
+
+    // Hacer crecer el botón SI
+    size += 0.2;
+    btnSi.style.transform = "scale(" + size + ")";
+});
+
+function aceptar() {
+    for (let i = 0; i < 70; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
